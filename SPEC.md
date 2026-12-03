@@ -261,7 +261,40 @@ Open the printed address. The page says **"Local server mode: orders are saved i
 | A       | Not tested yet    | Not tested yet                  | Not tested yet       | Not done yet. Planned in class before Build (due Dec 3) |
 | B       | Not tested yet    | Not tested yet                  | Not tested yet       | Not done yet. Planned in class before Build (due Dec 3) |
 
-**Launch choice:** not decided. I'll pick A or B after the classmate test, based on which one got through the task more easily, and write the reason here.
+**Launch choice:** see [Improve](#improve) below.
+
+## Improve
+
+Started Dec 3, 2026, for Review 4. This is the version I'd launch, what a classmate saw, what I changed, and their retry.
+
+### Version I'd launch: A (shop first)
+
+My plan's one small idea is to **show the full total before checkout**. Version A puts the price, sizes, and "Your total" box first, so a shopper sees the full price right away. Version B is kept live for comparison. If the classmate test below shows B is clearly easier, I'll switch and write down why.
+
+### Classmate test (no coaching)
+
+**Task** ([issue #10](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/10)): explain the offer in one sentence, pick a size and quantity, place a demo order, then reload and find the same order. Done on A, then B, with no help from me.
+
+| Step                           | Result                                                                                                               |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Classmate tries the task       | **Waiting.** Asked Safwaan on Dec 3 in [#10](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/10) |
+| Where they got stuck           | Waiting for their comment                                                                                            |
+| What I changed (linked commit) | After their comment                                                                                                  |
+| Same person tries again        | After the fix                                                                                                        |
+| Swap roles: I try their store  | After they share their link                                                                                          |
+
+### My own checks (Dec 2–3)
+
+These are checks I ran myself. They are **not** the classmate test.
+
+| Check                                                                                                   | Result                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Server tests (`npm test`)                                                                               | 10 of 10 pass                                                                                                                             |
+| Browser tests (`npx playwright test`), including axe accessibility on A and B and a narrow-screen check | 15 of 15 pass                                                                                                                             |
+| Phone layout on the live site (375px wide)                                                              | Version B: no sideways scrolling. Version A is covered by the narrow-screen browser test                                                  |
+| Saved reference and total still match after reload, live site                                           | A: size L, quantity 3, FS-C523F0, $84.00, same after reload (Dec 2). B: size XL, quantity 2, FS-3B06CE, $56.00, same after reload (Dec 3) |
+| Every link on A and B opens                                                                             | Pass (checked with a script on Dec 3)                                                                                                     |
+| User stories S1–S4                                                                                      | Pass. Each one has an automated check (see [Build](#build))                                                                               |
 
 ## Later
 
