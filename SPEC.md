@@ -176,7 +176,7 @@ I asked AI (Claude) to compare two frameworks for my main task: pick a size, see
 - **One tradeoff:** a static export can't run server code, so my **SQLite** order saving can't run on GitHub Pages. The public demo saves orders in the browser, and the separate local `server.mjs` keeps the SQLite version for `npm run dev`.
 - **AI claim I checked:** AI said a Next.js static export can't use Server Actions. **Checked Nov 20 in the official [Next.js static export docs](https://nextjs.org/docs/app/guides/static-exports):** "Server Actions" and "Cookies" are listed under "Unsupported Features." ✅ True.
 - **Libraries:** none planned. The browser already does form validation (`required`, `type="email"`) and storage (`localStorage`), and Node already includes SQLite (`node:sqlite`).
-- **Right now:** the current Build is plain HTML, CSS, and JavaScript, and it already works and passes its tests. Moving it into Next.js components is the next Build step.
+- **What I actually did (Dec 3):** I kept the store in plain HTML, CSS, and JavaScript and did **not** move it to Next.js. It already worked on GitHub Pages and passed its tests, and moving it would have taken time away from the classmate test and fixes. The same React idea still applies: the size picker is one reusable piece, and the selected size and quantity are the state that changes the total. Next.js stays an idea for later.
 
 ### Hosting and browser storage
 
