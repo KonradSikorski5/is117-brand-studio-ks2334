@@ -17,7 +17,7 @@ This is the durable agreement between the learner and agent. Keep it concise and
 - Current feature: Build A/B: size guide, full total, demo checkout, and SQLite orders (see [Build](#build)). Earlier: `BRAND-001`, the first branded storefront and live style guide.
 - Status: Issue: https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/1 · Pull request: https://github.com/KonradSikorski5/is117-brand-studio-ks2334/pull/2
 - Build: done Nov 16, 2026. See [Build](#build): Version A and B, checkout, and SQLite. The classmate A/B test is pending.
-- Next small decision: run the classmate A/B test in class, then pick A or B to launch (Build due Dec 3).
+- Improve: started Dec 3, 2026. Launch choice is Version A. A classmate test is requested in [#10](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/10). See [Improve](#improve) (due Dec 6).
 
 ## Product boundary
 
