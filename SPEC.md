@@ -283,14 +283,14 @@ My plan's one small idea is to **show the full total before checkout**. Version 
 | Same person tries again        | **Asked Safwaan to retry Version B on Dec 6** ([comment](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/10#issuecomment-7464058342)). #10 stays open until he does                                                                                                                                                               |
 | Swap roles: I try their store  | Safwaan sent me his store and asked me to review it on his issue #14 (Dec 6)                                                                                                                                                                                                                                                                          |
 
-### My own checks (Dec 2–3)
+### My own checks (Dec 2–6)
 
 These are checks I ran myself. They are **not** the classmate test.
 
 | Check                                                                                                   | Result                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | Server tests (`npm test`)                                                                               | 10 of 10 pass                                                                                                                             |
-| Browser tests (`npx playwright test`), including axe accessibility on A and B and a narrow-screen check | 15 of 15 pass                                                                                                                             |
+| Browser tests (`npx playwright test`), including axe accessibility on A and B and a narrow-screen check | 16 of 16 pass (Dec 6)                                                                                                                     |
 | Phone layout on the live site (375px wide)                                                              | Version B: no sideways scrolling. Version A is covered by the narrow-screen browser test                                                  |
 | Saved reference and total still match after reload, live site                                           | A: size L, quantity 3, FS-C523F0, $84.00, same after reload (Dec 2). B: size XL, quantity 2, FS-3B06CE, $56.00, same after reload (Dec 3) |
 | Every link on A and B opens                                                                             | Pass (checked with a script on Dec 3)                                                                                                     |
