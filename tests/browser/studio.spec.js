@@ -20,6 +20,17 @@ test("negative: no size or a bad email shows an error and saves nothing (S3)", a
   await expect(page.locator("#order-count")).toHaveText(before);
 });
 
+test("Version B: the skip link takes a shopper straight to the sizes (#10)", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/b.html");
+  const sizes = page.getByRole("group", { name: "Choose a size" });
+  await expect(sizes).not.toBeInViewport();
+  await page.getByRole("link", { name: /Skip to sizes and checkout/ }).click();
+  await expect(sizes).toBeInViewport();
+});
+
 test("size guide: opening and closing it keeps the chosen size (S1)", async ({
   page,
 }) => {

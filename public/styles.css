@@ -1408,3 +1408,13 @@ legend {
   color: var(--color-pop);
   transform: rotate(-3deg);
 }
+
+/* Version B: let shoppers skip the intro (classmate feedback, issue #10). */
+.jump-to-sizes {
+  margin: 0.5rem 0 1rem;
+  font-weight: 700;
+}
+
+#order-form {
+  scroll-margin-top: 5rem;
+}
