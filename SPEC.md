@@ -17,7 +17,7 @@ This is the durable agreement between the learner and agent. Keep it concise and
 - Current feature: Improve: the classmate test and the Version B skip link (see [Improve](#improve)). Before that, Build A/B: size guide, full total, demo checkout, and SQLite orders (see [Build](#build)). Earlier: `BRAND-001`, the first branded storefront and live style guide.
 - Status: Issue: https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/1 · Pull request: https://github.com/KonradSikorski5/is117-brand-studio-ks2334/pull/2
 - Build: done Nov 16, 2026. See [Build](#build): Version A and B, checkout, and SQLite. The classmate A/B test was done Dec 6.
-- Improve: started Dec 3, 2026. Launch choice is Version A. Classmate test done Dec 6 in [#10](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/10), fix pushed, waiting on the retry. See [Improve](#improve).
+- Improve: started Dec 3, 2026. Launch choice is Version A. Classmate test done Dec 6 in [#10](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/10), fix pushed, and the retry passed. #10 is closed. See [Improve](#improve).
 
 ## Product boundary
 
@@ -280,7 +280,7 @@ My plan's one small idea is to **show the full total before checkout**. Version 
 | Classmate tries the task       | **Done Dec 6.** Safwaan Arif tried A and B with no help ([his comment](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/10#issuecomment-7463467512)). He said the offer was a white tee for students going from class to work. A: L × 3, FS-1C530A, $84.00. B: M × 1, FS-32F3AF, $28.00. Both orders were still there after reload |
 | Where they got stuck           | No bugs. On **Version B** he had to scroll past the intro to get to the sizes. He thought **Version A** was easier because sizes, price, and checkout are right at the top                                                                                                                                                                            |
 | What I changed (linked commit) | **Decision: fix.** Added a "Skip to sizes and checkout ↓" link right under the Version B headline, plus a browser test that checks it jumps to the sizes on a phone ([commit b69bfe5](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/commit/b69bfe5))                                                                                   |
-| Same person tries again        | **Asked Safwaan to retry Version B on Dec 6** ([comment](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/10#issuecomment-7464058342)). #10 stays open until he does                                                                                                                                                               |
+| Same person tries again        | **Retry passed Dec 6.** Safwaan tapped "Skip to sizes and checkout" on Version B and it went straight to the sizes and order button, which he said was noticeably faster ([his retry](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/10#issuecomment-7465051309)). Closed #10                                                    |
 | Swap roles: I try their store  | **Done Dec 6.** I tried his store on [his issue #14](https://github.com/safwaanarif/is117-brand-studio/issues/14#issuecomment-7464298973). Both orders saved after reload (A: M × 2, $76.00. B: XL × 3, $114.00). I told him the sizes are far down the page, especially on B                                                                         |
 
 ### My own checks (Dec 2–6)
