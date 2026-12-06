@@ -14,10 +14,10 @@ This is the durable agreement between the learner and agent. Keep it concise and
 
 - Stage: BRAND-001 merged into `main` on Nov 1, 2026 (PR #2) and published at https://konradsikorski5.github.io/is117-brand-studio-ks2334/.
 - Plan: submitted Nov 16, 2026. See [Plan](#plan) (two approaches, four stories with checks, simulated checkout, and SQLite).
-- Current feature: Build A/B: size guide, full total, demo checkout, and SQLite orders (see [Build](#build)). Earlier: `BRAND-001`, the first branded storefront and live style guide.
+- Current feature: Improve: the classmate test and the Version B skip link (see [Improve](#improve)). Before that, Build A/B: size guide, full total, demo checkout, and SQLite orders (see [Build](#build)). Earlier: `BRAND-001`, the first branded storefront and live style guide.
 - Status: Issue: https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/1 · Pull request: https://github.com/KonradSikorski5/is117-brand-studio-ks2334/pull/2
-- Build: done Nov 16, 2026. See [Build](#build): Version A and B, checkout, and SQLite. The classmate A/B test is pending.
-- Improve: started Dec 3, 2026. Launch choice is Version A. A classmate test is requested in [#10](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/10). See [Improve](#improve) (due Dec 6).
+- Build: done Nov 16, 2026. See [Build](#build): Version A and B, checkout, and SQLite. The classmate A/B test was done Dec 6.
+- Improve: started Dec 3, 2026. Launch choice is Version A. Classmate test done Dec 6 in [#10](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/10), fix pushed, waiting on the retry. See [Improve](#improve).
 
 ## Product boundary
 
@@ -252,14 +252,14 @@ Open the printed address. The page says **"Local server mode: orders are saved i
 - **The tests can actually fail:** I changed the price to $27 and allowed quantity 6, and 2 server tests failed. Then I put it back.
 - **By hand, in a real browser:** picked M and quantity 2, saw $56.00, and placed a demo order. It showed "Demo order FS-1AF886 … Saved in SQLite." I stopped the server, started it again, and `/api/orders` still listed FS-1AF886.
 
-### Classmate A/B test (pending)
+### Classmate A/B test (done Dec 6)
 
-**Task:** "Buy 2 shirts in size M with a fake email and tell me the order number." Do it on A, then B, with no help.
+The test ran on Dec 6 in [issue #10](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/10) ([Safwaan's comment](https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues/10#issuecomment-7463467512)). I used the Improve task, which covers the same steps: explain the offer, pick a size and quantity, place a demo order with a fake email, and reload. No help from me. He didn't report on the size guide, so it's not in the table.
 
-| Version | Found size guide? | Saw full total before checkout? | Got an order number? | Notes                                                   |
-| ------- | ----------------- | ------------------------------- | -------------------- | ------------------------------------------------------- |
-| A       | Not tested yet    | Not tested yet                  | Not tested yet       | Not done yet. Planned in class before Build (due Dec 3) |
-| B       | Not tested yet    | Not tested yet                  | Not tested yet       | Not done yet. Planned in class before Build (due Dec 3) |
+| Version | Order placed? | Order number and total | Same order after reload? | Notes                                                                                                              |
+| ------- | ------------- | ---------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| A       | Yes, L × 3    | FS-1C530A, $84.00      | Yes                      | **He found A easier and faster.** Sizes, price, and checkout are right at the top                                  |
+| B       | Yes, M × 1    | FS-32F3AF, $28.00      | Yes                      | No bugs, but he had to scroll past the intro to get to the sizes. Fixed with a skip link (see [Improve](#improve)) |
 
 **Launch choice:** see [Improve](#improve) below.
 
