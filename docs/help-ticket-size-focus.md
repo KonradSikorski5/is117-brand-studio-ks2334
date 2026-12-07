@@ -11,9 +11,11 @@ Reviewer question (issue #5): when someone shops with only the keyboard (Tab and
 ## Steps to reproduce
 
 1. Run `npm run dev` in the repository and open the printed address (normally `http://127.0.0.1:5173`).
-2. Click once on the page background, then press **Tab** until focus moves past "Demo bag" in the header.
-3. Press **Tab** once more. Focus should be on size **S**.
+2. Click once on the page background, then press **Tab** until focus moves past "Orders" in the header.
+3. Press **Tab** until focus lands on size **S** (right after the "Skip to sizes" link on Version B).
 4. Press the **Right arrow** key once.
+
+_Steps updated Dec 7, 2026: the header now has more links and says "Orders" instead of "Demo bag," so the number of Tab presses changed. The check itself is the same._
 
 ## Expected result
 
