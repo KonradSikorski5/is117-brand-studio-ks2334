@@ -1418,3 +1418,27 @@ legend {
 #order-form {
   scroll-margin-top: 5rem;
 }
+
+.store-help {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.store-help h2 {
+  margin-block: 0.25rem 1rem;
+}
+
+.help-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.help-list dt {
+  font-weight: 700;
+}
+
+.help-list dd {
+  margin: 0.25rem 0 0;
+  max-width: 60ch;
+}

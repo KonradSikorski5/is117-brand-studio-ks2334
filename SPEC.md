@@ -21,7 +21,7 @@ This is the durable agreement between the learner and agent. Keep it concise and
 
 ## Product boundary
 
-The product is the same white T-shirt throughout the comparison. The store now has a size guide, quantity, a full total, and a demo checkout. Demo orders are saved in a local SQLite database (or the browser on GitHub Pages). No real orders, payment, accounts, or shipping. Keep product facts stable between directions; do not add unsupported claims about materials, manufacturing, sustainability, fit, delivery, scarcity, reviews, or sales.
+The product is the same white T-shirt throughout the comparison. The store now has a size guide, quantity, a full total, a demo checkout, and a Help section with delivery, returns, and contact info (added Dec 7 from the course store checklist). Demo orders are saved in a local SQLite database (or the browser on GitHub Pages). No real orders, payment, accounts, or shipping. Keep product facts stable between directions; do not add unsupported claims about materials, manufacturing, sustainability, fit, delivery, scarcity, reviews, or sales.
 
 ## Audience hypotheses
 
