@@ -263,7 +263,9 @@ p + p {
 }
 
 .product-visual {
-  position: relative;
+  /* The shirt stays in view while you scroll the sizes and checkout, like most online stores. */
+  position: sticky;
+  top: 1.5rem;
   background: var(--color-soft);
 }
 
@@ -1167,6 +1169,8 @@ legend {
   }
 
   .product-visual {
+    position: relative;
+    top: auto;
     max-width: 600px;
     width: 100%;
     margin-inline: auto;
