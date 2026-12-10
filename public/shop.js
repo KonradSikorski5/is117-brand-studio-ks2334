@@ -109,6 +109,26 @@
     return Boolean(size) && emailOk;
   };
 
+  // Side drawer that slides in from the right after an order, like a real store's cart.
+  const drawer = document.querySelector("#order-drawer");
+  const openDrawer = (saved) => {
+    if (!drawer) return;
+    document.querySelector("#drawer-details").textContent =
+      `Size ${saved.size} · Qty ${saved.quantity}`;
+    document.querySelector("#drawer-reference").textContent = saved.reference;
+    document.querySelector("#drawer-total").textContent = money(
+      saved.total_cents,
+    );
+    drawer.showModal();
+  };
+  drawer?.querySelectorAll("[data-drawer-close]").forEach((control) => {
+    control.addEventListener("click", () => drawer.close());
+  });
+  drawer?.addEventListener("click", (event) => {
+    // A click on the dark backdrop (outside the panel) closes the drawer.
+    if (event.target === drawer) drawer.close();
+  });
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const size = selectedSize();
@@ -124,6 +144,7 @@
       const saved = await saveOrder(order);
       result.textContent = `Demo order ${saved.reference} placed: size ${saved.size}, ${saved.quantity} × white T-shirt, total ${money(saved.total_cents)}. ${mode === "sqlite" ? "Saved in SQLite." : "Saved in this browser."}`;
       await loadHistory();
+      openDrawer(saved);
     } catch (error) {
       result.textContent = `Your order was not saved: ${error.message}`;
     } finally {
@@ -153,4 +174,80 @@
           : "Preview mode: orders are saved in this browser only (no database on GitHub Pages).";
       return loadHistory();
     });
+})();
+
+// Product gallery: switch between the photo on a person and the flat shirt.
+(() => {
+  const photo = document.querySelector("#product-photo");
+  const thumbs = document.querySelectorAll(".gallery-thumb");
+  if (!photo || !thumbs.length) return;
+  thumbs.forEach((thumb) => {
+    thumb.addEventListener("click", () => {
+      photo.src = thumb.dataset.src;
+      photo.alt = thumb.dataset.alt;
+      photo.classList.toggle("is-photo", thumb.dataset.src.endsWith(".jpg"));
+      thumbs.forEach((other) =>
+        other.setAttribute("aria-pressed", String(other === thumb)),
+      );
+    });
+  });
+})();
+
+// Email list sign-up (footer form and popup). Class demo: the email is kept
+// in this browser only and is never sent anywhere.
+(() => {
+  const LIST_KEY = "full-shift-demo-list";
+  const SEEN_KEY = "full-shift-popup-seen";
+  const POPUP_DELAY_MS = 10000;
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const popup = document.querySelector("#signup-popup");
+
+  const markSeen = () => localStorage.setItem(SEEN_KEY, "yes");
+  const closePopup = () => {
+    if (popup?.open) popup.close();
+    markSeen();
+  };
+
+  document.querySelectorAll("form[data-signup]").forEach((form) => {
+    const input = form.querySelector('input[type="email"]');
+    const message = form.querySelector(".signup-message");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = input.value.trim();
+      if (!emailPattern.test(email)) {
+        input.setAttribute("aria-invalid", "true");
+        message.textContent = "Enter an email like you@example.test.";
+        input.focus();
+        return;
+      }
+      input.removeAttribute("aria-invalid");
+      let list;
+      try {
+        list = JSON.parse(localStorage.getItem(LIST_KEY)) ?? [];
+      } catch {
+        list = [];
+      }
+      if (!list.includes(email)) list.push(email);
+      localStorage.setItem(LIST_KEY, JSON.stringify(list));
+      message.textContent = `You're on the demo list as ${email}. Nothing was sent.`;
+      form.reset();
+      markSeen();
+      if (popup?.open && popup.contains(form)) {
+        setTimeout(closePopup, 2500);
+      }
+    });
+  });
+
+  if (!popup || localStorage.getItem(SEEN_KEY)) return;
+  popup
+    .querySelectorAll("[data-close]")
+    .forEach((button) => button.addEventListener("click", closePopup));
+  popup.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closePopup();
+  });
+  // Shown once per browser, 10 seconds after the page opens, in the corner so
+  // it never covers the size picker or the order button.
+  setTimeout(() => {
+    if (!localStorage.getItem(SEEN_KEY)) popup.show();
+  }, POPUP_DELAY_MS);
 })();

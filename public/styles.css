@@ -698,7 +698,8 @@ legend {
 
 .site-footer {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
   border-top: 1px solid var(--color-line);
@@ -1435,7 +1436,8 @@ legend {
 
 .help-list {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem 2.5rem;
   margin: 0;
 }
 
@@ -1446,4 +1448,318 @@ legend {
 .help-list dd {
   margin: 0.25rem 0 0;
   max-width: 60ch;
+}
+
+/* Store announcement bar */
+.announcement {
+  margin: 0;
+  padding: 0.55rem 1rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-size: 0.8rem;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* Product gallery: photo on a person, plus the flat shirt */
+.shirt-image.is-photo {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 80%;
+}
+
+/* Keep the small labels readable on top of the photo */
+.visual-label > * {
+  padding: 0.2rem 0.45rem;
+  background: var(--color-soft);
+}
+
+.gallery-thumbs {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.8rem 1.4rem 0;
+}
+
+.gallery-thumb {
+  display: grid;
+  gap: 0.3rem;
+  width: 5.5rem;
+  padding: 0;
+  border: 2px solid transparent;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.7rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.gallery-thumb img {
+  width: 100%;
+  height: 4.5rem;
+  object-fit: cover;
+  object-position: center 75%;
+}
+
+.thumb-label {
+  padding-bottom: 0.25rem;
+}
+
+.gallery-thumb[aria-pressed="true"] {
+  border-color: var(--color-ink);
+}
+
+.gallery-thumb:focus-visible {
+  outline: 3px solid var(--color-pop);
+  outline-offset: 2px;
+}
+
+.image-caption a {
+  color: var(--color-ink);
+}
+
+/* Footer email sign-up */
+
+.footer-signup {
+  flex: 1 1 22rem;
+  max-width: 32rem;
+  font-size: 0.85rem;
+  color: var(--color-ink);
+}
+
+.footer-signup h2 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.footer-signup p {
+  margin: 0 0 0.8rem;
+}
+
+.signup-form label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.signup-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.signup-row .field-control {
+  flex: 1;
+  min-width: 0;
+}
+
+.signup-row .button {
+  white-space: nowrap;
+}
+
+.signup-message {
+  min-height: 1.4em;
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+}
+
+.footer-legal p {
+  margin: 0;
+}
+
+/* Sign-up popup: bottom-left corner, never over the checkout column */
+.signup-popup {
+  position: fixed;
+  inset: auto auto 1.25rem 1.25rem;
+  z-index: 20;
+  width: min(23rem, calc(100% - 2.5rem));
+  margin: 0;
+  padding: 1.5rem;
+  border: 2px solid var(--color-ink);
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-shadow: 8px 8px 0 var(--color-ink);
+}
+
+.signup-popup h2 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.signup-popup p {
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+}
+
+.popup-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem !important;
+  text-transform: uppercase;
+}
+
+.popup-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.popup-dismiss {
+  margin-top: 0.3rem;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.popup-close:focus-visible,
+.popup-dismiss:focus-visible {
+  outline: 3px solid var(--color-pop);
+  outline-offset: 2px;
+}
+
+@media (width <= 700px) {
+  .signup-popup {
+    inset: auto 0.75rem 0.75rem;
+    width: auto;
+  }
+
+  .signup-row {
+    flex-direction: column;
+  }
+}
+
+.product-name {
+  margin: 1.5rem 0 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* Order drawer: slides in from the right after an order */
+.order-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(26rem, 100%);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 1.5rem;
+  border: 0;
+  border-left: 2px solid var(--color-ink);
+  background: var(--color-white);
+  color: var(--color-ink);
+  overflow-y: auto;
+}
+
+.order-drawer[open] {
+  animation: drawer-in 0.25s ease-out;
+}
+
+.order-drawer::backdrop {
+  background: rgb(17 17 17 / 55%);
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-drawer[open] {
+    animation: none;
+  }
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.drawer-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.drawer-head .popup-close {
+  position: static;
+}
+
+.drawer-item {
+  display: flex;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.drawer-item img {
+  width: 5.5rem;
+  height: 6.5rem;
+  object-fit: cover;
+  object-position: center 75%;
+}
+
+.drawer-item p {
+  margin: 0 0 0.25rem;
+}
+
+.drawer-name {
+  font-weight: 700;
+}
+
+.drawer-lines {
+  margin: 1rem 0;
+}
+
+.drawer-lines div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 0.35rem;
+}
+
+.drawer-lines dd {
+  margin: 0;
+}
+
+.drawer-total {
+  border-top: 1px solid var(--color-ink);
+  font-weight: 700;
+}
+
+.drawer-note {
+  font-size: 0.85rem;
+}
+
+.drawer-button {
+  display: block;
+  width: 100%;
+  margin-block: 1rem 0.5rem;
+  text-align: center;
 }

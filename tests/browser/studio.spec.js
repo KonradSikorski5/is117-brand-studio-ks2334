@@ -65,6 +65,13 @@ for (const route of ["/", "/b.html"]) {
     await expect(result).toContainText("Saved in SQLite.");
     await expect(result).toContainText("$56.00");
     const reference = (await result.textContent()).match(/FS-[0-9A-F]{6}/)[0];
+    // The order drawer slides in with the same order number and total.
+    const drawer = page.getByRole("dialog", { name: "Order placed" });
+    await expect(drawer).toBeVisible();
+    await expect(drawer).toContainText(reference);
+    await expect(drawer).toContainText("$56.00");
+    await drawer.getByRole("button", { name: "Keep shopping" }).click();
+    await expect(drawer).toBeHidden();
     await page.reload();
     await expect(page.locator("#order-history")).toContainText(reference);
   });
@@ -92,8 +99,8 @@ test("keyboard: a focused size option shows a visible outline (#5)", async ({
   page,
 }) => {
   await page.goto("/");
-  // Reach the sizes with real keys: the orders link comes right before them.
-  await page.getByRole("link", { name: "View demo orders" }).focus();
+  // Reach the sizes with real keys: the photo credit link comes right before them.
+  await page.getByRole("link", { name: "Zizi zi on Unsplash" }).focus();
   await page.keyboard.press("Tab");
   for (const size of ["S", "M"]) {
     const radio = page.locator(`input[name="size"][value="${size}"]`);

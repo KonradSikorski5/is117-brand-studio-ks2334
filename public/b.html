@@ -14,6 +14,10 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <p class="announcement">
+      Demo store: <strong>$0.00 shipping</strong> on every order. Nothing is
+      charged or shipped.
+    </p>
     <header class="site-header wrap">
       <a class="brand-link" href="index.html" aria-label="Full Shift home"
         ><img
@@ -55,15 +59,50 @@
             <span>Full Shift / 001</span><span>Class to closing</span>
           </div>
           <img
-            class="shirt-image"
-            src="assets/white-shirt.svg"
-            alt="Plain white short-sleeved T-shirt"
-            width="800"
-            height="880"
+            id="product-photo"
+            class="shirt-image is-photo"
+            src="assets/photos/model-white-tee.jpg"
+            alt="A woman in a plain white T-shirt sitting against a yellow wall"
+            width="1000"
+            height="1500"
             fetchpriority="high"
           />
+          <div class="gallery-thumbs" role="group" aria-label="Product photos">
+            <button
+              class="gallery-thumb"
+              type="button"
+              aria-pressed="true"
+              data-src="assets/photos/model-white-tee.jpg"
+              data-alt="A woman in a plain white T-shirt sitting against a yellow wall"
+            >
+              <img
+                src="assets/photos/model-white-tee.jpg"
+                alt=""
+                width="1000"
+                height="1500"
+              /><span class="thumb-label">On a person</span>
+            </button>
+            <button
+              class="gallery-thumb"
+              type="button"
+              aria-pressed="false"
+              data-src="assets/white-shirt.svg"
+              data-alt="Plain white short-sleeved T-shirt"
+            >
+              <img
+                src="assets/white-shirt.svg"
+                alt=""
+                width="800"
+                height="880"
+              /><span class="thumb-label">Flat</span>
+            </button>
+          </div>
           <div class="image-caption">
-            <span>One shirt. Hour one to hour nine.</span
+            <span
+              >Stock photo:
+              <a href="https://unsplash.com/photos/xNsi9ZpIVG0"
+                >Zizi zi on Unsplash</a
+              >. Not a real Full Shift shirt.</span
             ><span aria-hidden="true">↙</span>
           </div>
         </div>
@@ -93,6 +132,7 @@
             </ul>
             <p>If that sounds like you, pick your usual size below.</p>
           </div>
+          <p class="product-name">The Full Shift Tee · White</p>
           <div class="price-row">
             <p class="price">$28 <span>USD</span></p>
             <span class="micro-label">Fictional demo price</span>
@@ -315,10 +355,122 @@
     </main>
 
     <footer class="site-footer wrap">
-      <p>
-        Full Shift <span class="footer-separator"> / </span> IS117 Brand Studio
-      </p>
-      <p class="footer-tagline">Fictional product. Real design decisions.</p>
+      <section class="footer-signup" aria-labelledby="signup-title">
+        <h2 id="signup-title">Join the Full Shift list</h2>
+        <p>
+          Hear about new sizes and restocks. Class demo: your email stays in
+          this browser and is never sent.
+        </p>
+        <form class="signup-form" data-signup novalidate>
+          <label for="footer-email">Email</label>
+          <div class="signup-row">
+            <input
+              id="footer-email"
+              class="field-control"
+              name="email"
+              type="email"
+              autocomplete="off"
+              placeholder="you@example.test"
+            />
+            <button class="button button-primary" type="submit">Sign up</button>
+          </div>
+          <p class="signup-message" role="status"></p>
+        </form>
+      </section>
+      <div class="footer-legal">
+        <p>
+          Full Shift <span class="footer-separator"> / </span> IS117 Brand
+          Studio
+        </p>
+        <p class="footer-tagline">Fictional product. Real design decisions.</p>
+      </div>
     </footer>
+
+    <dialog
+      id="signup-popup"
+      class="signup-popup"
+      aria-labelledby="popup-title"
+    >
+      <button class="popup-close" type="button" data-close aria-label="Close">
+        ×
+      </button>
+      <p class="popup-kicker">The Full Shift list</p>
+      <h2 id="popup-title">Before your next shift</h2>
+      <p>
+        Sign up to hear when new sizes drop. Class demo: your email stays in
+        this browser and nothing is sent.
+      </p>
+      <form class="signup-form" data-signup novalidate>
+        <label for="popup-email">Email</label>
+        <div class="signup-row">
+          <input
+            id="popup-email"
+            class="field-control"
+            name="email"
+            type="email"
+            autocomplete="off"
+            placeholder="you@example.test"
+          />
+          <button class="button button-primary" type="submit">Sign up</button>
+        </div>
+        <p class="signup-message" role="status"></p>
+      </form>
+      <button class="popup-dismiss" type="button" data-close>No thanks</button>
+    </dialog>
+    <dialog
+      id="order-drawer"
+      class="order-drawer"
+      aria-labelledby="drawer-title"
+    >
+      <div class="drawer-head">
+        <h2 id="drawer-title">Order placed</h2>
+        <button
+          class="popup-close"
+          type="button"
+          data-drawer-close
+          aria-label="Close"
+        >
+          ×
+        </button>
+      </div>
+      <div class="drawer-item">
+        <img
+          src="assets/photos/model-white-tee.jpg"
+          alt=""
+          width="1000"
+          height="1500"
+        />
+        <div>
+          <p class="drawer-name">The Full Shift Tee · White</p>
+          <p id="drawer-details"></p>
+        </div>
+      </div>
+      <dl class="drawer-lines">
+        <div>
+          <dt>Order number</dt>
+          <dd id="drawer-reference"></dd>
+        </div>
+        <div>
+          <dt>Demo shipping</dt>
+          <dd>$0.00</dd>
+        </div>
+        <div class="drawer-total">
+          <dt>Total</dt>
+          <dd id="drawer-total"></dd>
+        </div>
+      </dl>
+      <p class="drawer-note">
+        Class demo: nothing was charged and nothing ships.
+      </p>
+      <a
+        class="button button-primary drawer-button"
+        href="#orders"
+        data-drawer-close
+        >View order history</a
+      >
+      <button class="popup-dismiss" type="button" data-drawer-close>
+        Keep shopping
+      </button>
+    </dialog>
   </body>
 </html>

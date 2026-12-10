@@ -296,6 +296,20 @@ These are checks I ran myself. They are **not** the classmate test.
 | Every link on A and B opens                                                                             | Pass (checked with a script on Dec 3 and again Dec 6)                                                                                                                                                                               |
 | User stories S1–S4                                                                                      | Pass. Each one has an automated check (see [Build](#build))                                                                                                                                                                         |
 
+### Store polish (Dec 10)
+
+I compared real white-tee stores again (Buck Mason's product page has a shipping bar, an on-model photo with a flat photo, and a size guide next to the sizes) and made A and B work more like a real store. The shirt, price, sizes, and checkout rules did not change.
+
+| Change                                                                             | Why                                                                        | How it's honest                                                                                                                                                |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Photo of a person in a plain white tee, plus the flat shirt, as gallery thumbnails | Shoppers want to see a shirt on a body before picking a size               | Stock photo by [Zizi zi on Unsplash](https://unsplash.com/photos/xNsi9ZpIVG0) (free Unsplash License), credited under the photo: "Not a real Full Shift shirt" |
+| Product name ("The Full Shift Tee · White") above the price                        | Real product pages name the item next to the price                         | —                                                                                                                                                              |
+| Black bar at the top: "$0.00 shipping on every order"                              | Real stores put shipping up front; my plan's one idea is no surprise costs | Says it's a demo and nothing is charged or shipped                                                                                                             |
+| Side drawer after an order, with the order number, size, quantity, and total       | Real stores confirm the order in a panel from the right                    | Same order data the page already saves. Says nothing was charged                                                                                               |
+| Email sign-up in the footer and a small corner popup (once, after 10 seconds)      | Real stores collect emails for restocks                                    | Never sent: kept in this browser only, and it says so. The popup sits in the left corner so it never covers checkout, and "No thanks" closes it for good       |
+
+Checks: `npm run lint` passes, 10 of 10 server tests, and 16 of 16 browser tests. One test changed: the keyboard test now starts tabbing from the photo credit link, since the gallery buttons come before the sizes. The positive order test now also checks that the drawer shows the same order number and total.
+
 ## Later
 
 No follow-up is selected. After keeping `BRAND-001`, choose one next cycle: perhaps a brand story, a supported fit guide, or richer demo-bag behavior.
