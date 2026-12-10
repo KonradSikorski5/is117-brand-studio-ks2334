@@ -37,7 +37,7 @@ I picked A because the biggest problem I saw was unclear cost. ASKET's add-to-ca
 - **Name:** Full Shift (from my Brand Studio work)
 - **Archetype:** Everyperson
 - **Voice:** plain, friendly, honest
-- **Look:** Modernist-inspired. I'm using the idea of a strong grid and clear order from Josef Müller-Brockmann's _Musica Viva_ poster (1957, MoMA), so size and price are easy to find. I'll reuse my [Brand Studio](https://github.com/KonradSikorski5/is117-brand-studio-ks2334) style guide.
+- **Look:** Modernist-inspired. I'm using the idea of a strong grid and clear order from Josef Müller-Brockmann's _Musica Viva_ poster (1959, [V&A](https://collections.vam.ac.uk/item/O110243)), so size and price are easy to find. I'll reuse my [Brand Studio](https://github.com/KonradSikorski5/is117-brand-studio-ks2334) style guide.
 - **Visual alternatives:** I'll compare a modernist version (strict grid, clear order) with a postmodernist version (bolder, mixed layout) from my Brand Studio work. Same shirt, price, and headline in both.
 
 ## Honest reasons to act
