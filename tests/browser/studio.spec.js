@@ -78,7 +78,7 @@ for (const route of ["/", "/b.html"]) {
     const result = page.locator("#order-result");
     await expect(result).toContainText("Saved in SQLite.");
     await expect(result).toContainText("$56.00");
-    const reference = (await result.textContent()).match(/FS-[0-9A-F]{6}/)[0];
+    const reference = (await result.textContent()).match(/FS-\d{4}-\d{5}/)[0];
     // The order drawer slides in with the same order number and total.
     const drawer = page.getByRole("dialog", { name: "Order placed" });
     await expect(drawer).toBeVisible();
@@ -113,7 +113,7 @@ test("Apple Pay (demo) needs the fake email and places the same demo order", asy
   await expect(drawer).toContainText("$28.00");
   const result = page.locator("#order-result");
   await expect(result).toContainText("with Apple Pay (demo)");
-  const reference = (await result.textContent()).match(/FS-[0-9A-F]{6}/)[0];
+  const reference = (await result.textContent()).match(/FS-\d{4}-\d{5}/)[0];
   await page.reload();
   await expect(page.locator("#order-history")).toContainText(reference);
 });

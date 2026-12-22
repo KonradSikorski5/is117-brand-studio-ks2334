@@ -151,7 +151,7 @@ test("orders: a valid order is saved with the server's price, not the browser's"
     });
     assert.equal(response.status, 201);
     const saved = await response.json();
-    assert.match(saved.reference, /^FS-[0-9A-F]{6}$/);
+    assert.match(saved.reference, /^FS-\d{4}-\d{5}$/);
     assert.equal(saved.total_cents, 5600);
     assert.equal(saved.unit_price_cents, 2800);
     assert.equal("email" in saved, false);

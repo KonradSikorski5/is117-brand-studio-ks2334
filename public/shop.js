@@ -120,7 +120,8 @@
       return body;
     }
     const saved = {
-      reference: `FS-${Math.random().toString(16).slice(2, 8).toUpperCase()}`,
+      // Order number like a real store: FS-MMDD-12345 (month and day, then 5 random digits).
+      reference: `FS-${String(new Date().getMonth() + 1).padStart(2, "0")}${String(new Date().getDate()).padStart(2, "0")}-${Math.floor(10000 + Math.random() * 90000)}`,
       size: order.size,
       quantity: order.quantity,
       total_cents: PRICE_CENTS * order.quantity + SHIPPING_CENTS,

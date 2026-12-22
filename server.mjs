@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { readFile, realpath } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { randomBytes } from "node:crypto";
+import { randomInt } from "node:crypto";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -93,7 +93,8 @@ async function handleOrders(request, response, getDb) {
   }
   // The email is checked above but never stored or sent anywhere.
   const saved = {
-    reference: `FS-${randomBytes(3).toString("hex").toUpperCase()}`,
+    // Order number like a real store: FS-MMDD-12345 (today's month and day, then 5 random digits).
+    reference: `FS-${String(new Date().getMonth() + 1).padStart(2, "0")}${String(new Date().getDate()).padStart(2, "0")}-${randomInt(10000, 100000)}`,
     size: order.size,
     quantity: order.quantity,
     unit_price_cents: SHIRT_PRICE_CENTS,
