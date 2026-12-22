@@ -8,6 +8,8 @@
   const PRICE_CENTS = 2800;
   const SHIPPING_CENTS = 0;
   const STORAGE_KEY = "full-shift-demo-orders";
+  // The bag (one line: size + quantity) is kept here so a reload keeps it.
+  const BAG_KEY = "full-shift-bag";
   const sizes = ["S", "M", "L", "XL"];
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -15,7 +17,9 @@
   const emailInput = document.querySelector("#email");
   const emailError = document.querySelector("#email-error");
   const quantityInput = document.querySelector("#quantity");
-  const submitButton = form.querySelector('button[type="submit"]');
+  const checkoutForm = document.querySelector("#checkout-form");
+  const cart = document.querySelector("#cart-drawer");
+  const cartStatus = document.querySelector("#cart-status");
   const result = document.querySelector("#order-result");
   const history = document.querySelector("#order-history");
   const orderCount = document.querySelector("#order-count");
@@ -46,9 +50,7 @@
     if (stickyTotal) stickyTotal.textContent = money(items + SHIPPING_CENTS);
     const stickyLink = document.querySelector("#sticky-link");
     if (stickyLink) {
-      stickyLink.textContent = selectedSize()
-        ? "Review order"
-        : "Choose a size";
+      stickyLink.textContent = selectedSize() ? "Add to bag" : "Choose a size";
     }
 
     // Size guide: highlight the table row for the size the shopper picked.
@@ -130,19 +132,27 @@
     return saved;
   };
 
-  const showErrors = (size, email) => {
+  // Size check for "Add to bag": show the error and move focus to the sizes.
+  const showSizeError = (size) => {
     sizeError.hidden = Boolean(size);
     form.querySelectorAll('input[name="size"]').forEach((input) => {
       if (size) input.removeAttribute("aria-invalid");
       else input.setAttribute("aria-invalid", "true");
     });
+    if (!size) form.querySelector('input[name="size"]').focus();
+    return Boolean(size);
+  };
+
+  // Email check for checkout: same message as before, focus goes to the field.
+  const showEmailError = (email) => {
     const emailOk = emailPattern.test(email);
     emailError.hidden = emailOk;
     if (emailOk) emailInput.removeAttribute("aria-invalid");
-    else emailInput.setAttribute("aria-invalid", "true");
-    if (!size) form.querySelector('input[name="size"]').focus();
-    else if (!emailOk) emailInput.focus();
-    return Boolean(size) && emailOk;
+    else {
+      emailInput.setAttribute("aria-invalid", "true");
+      emailInput.focus();
+    }
+    return emailOk;
   };
 
   // Side drawer that slides in from the right after an order, like a real store's cart.
@@ -165,26 +175,130 @@
     if (event.target === drawer) drawer.close();
   });
 
-  form.addEventListener("submit", async (event) => {
+  // Read the bag from this browser; anything broken or out of range means an empty bag.
+  const readBag = () => {
+    try {
+      const bag = JSON.parse(localStorage.getItem(BAG_KEY));
+      if (sizes.includes(bag?.size) && bag.quantity >= 1 && bag.quantity <= 5) {
+        return bag;
+      }
+    } catch {
+      // Fall through to an empty bag.
+    }
+    return null;
+  };
+  let bag = readBag();
+
+  // Save the bag (or clear it) and redraw the header count and the drawer.
+  const saveBag = (next) => {
+    bag = next;
+    if (bag) localStorage.setItem(BAG_KEY, JSON.stringify(bag));
+    else localStorage.removeItem(BAG_KEY);
+    renderBag();
+  };
+
+  // Draw the bag: header "Bag (n)", the line, the −/+ limits, subtotal and total.
+  const renderBag = () => {
+    const quantity = bag?.quantity ?? 0;
+    document.querySelector("#bag-count").textContent = String(quantity);
+    if (!cart) return;
+    document.querySelector("#cart-empty").hidden = Boolean(bag);
+    document.querySelector("#cart-filled").hidden = !bag;
+    if (!bag) return;
+    const items = PRICE_CENTS * bag.quantity;
+    document.querySelector("#cart-size").textContent = bag.size;
+    document.querySelector("#cart-qty").textContent = String(bag.quantity);
+    document.querySelector("#cart-subtotal").textContent = money(items);
+    document.querySelector("#cart-total").textContent = money(
+      items + SHIPPING_CENTS,
+    );
+    cart.querySelectorAll("[data-cart-step]").forEach((button) => {
+      const atLimit =
+        Number(button.dataset.cartStep) < 0
+          ? bag.quantity <= 1
+          : bag.quantity >= 5;
+      button.setAttribute("aria-disabled", String(atLimit));
+    });
+  };
+
+  // Open the bag drawer; the email popup is closed and told to stay away.
+  let returnFocus = null;
+  const openCart = () => {
+    if (!cart) return;
+    document.body.dataset.bagOpened = "yes";
+    document.querySelector("#signup-popup")?.close();
+    returnFocus = document.activeElement;
+    cartStatus.textContent = "";
+    renderBag();
+    cart.showModal();
+  };
+  // After the bag or the confirmation closes, focus goes back to what opened the bag.
+  const restoreFocus = () => {
+    if (!cart.open && !drawer?.open) returnFocus?.focus();
+  };
+  cart?.addEventListener("close", restoreFocus);
+  drawer?.addEventListener("close", restoreFocus);
+  cart?.querySelectorAll("[data-cart-close]").forEach((control) => {
+    control.addEventListener("click", () => cart.close());
+  });
+  cart?.addEventListener("click", (event) => {
+    // A click on the dark backdrop (outside the panel) closes the bag.
+    if (event.target === cart) cart.close();
+  });
+  document.querySelector("#bag-button")?.addEventListener("click", openCart);
+
+  // − and + in the bag change its quantity, staying between 1 and 5.
+  cart?.querySelectorAll("[data-cart-step]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const next = bag.quantity + Number(button.dataset.cartStep);
+      if (next < 1 || next > 5) return;
+      saveBag({ ...bag, quantity: next });
+    });
+  });
+
+  // Remove empties the bag and moves focus to the close button.
+  document.querySelector("#cart-remove")?.addEventListener("click", () => {
+    saveBag(null);
+    cart.querySelector("[data-cart-close]").focus();
+  });
+
+  // "Add to bag": needs a size, then the bag holds this size and quantity and opens.
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     const size = selectedSize();
+    if (!showSizeError(size) || !sizes.includes(size)) return;
+    // One shirt type, so the bag is one line: adding again replaces it with the new pick.
+    saveBag({ size, quantity: Number(quantityInput.value) });
+    openCart();
+  });
+
+  // Checkout and Apple Pay (demo) both need the fake email, then save the same demo order.
+  checkoutForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
     const email = emailInput.value.trim();
-    if (!showErrors(size, email) || !sizes.includes(size)) {
+    if (!bag || !showEmailError(email)) {
       result.textContent = "";
       return;
     }
-    const order = { size, quantity: Number(quantityInput.value), email };
-    submitButton.disabled = true;
-    result.textContent = "Saving your demo order…";
+    const order = { size: bag.size, quantity: bag.quantity, email };
+    const buttons = checkoutForm.querySelectorAll('button[type="submit"]');
+    buttons.forEach((button) => (button.disabled = true));
+    cartStatus.textContent = "Saving your demo order…";
     try {
       const saved = await saveOrder(order);
-      result.textContent = `Demo order ${saved.reference} placed: size ${saved.size}, ${saved.quantity} × white T-shirt, total ${money(saved.total_cents)}. ${mode === "sqlite" ? "Saved in SQLite." : "Saved in this browser."}`;
+      const paidWith =
+        event.submitter?.value === "apple-pay" ? " with Apple Pay (demo)" : "";
+      result.textContent = `Demo order ${saved.reference} placed${paidWith}: size ${saved.size}, ${saved.quantity} × white T-shirt, total ${money(saved.total_cents)}. ${mode === "sqlite" ? "Saved in SQLite." : "Saved in this browser."}`;
       await loadHistory();
+      saveBag(null);
+      checkoutForm.reset();
+      cartStatus.textContent = "";
+      cart.close();
       openDrawer(saved);
     } catch (error) {
-      result.textContent = `Your order was not saved: ${error.message}`;
+      cartStatus.textContent = `Your order was not saved: ${error.message}`;
     } finally {
-      submitButton.disabled = false;
+      buttons.forEach((button) => (button.disabled = false));
     }
   });
 
@@ -198,7 +312,15 @@
     updateSummary();
   });
 
+  // Sticky phone bar: with a size chosen it adds to the bag (never orders); without one it jumps to the sizes.
+  document.querySelector("#sticky-link")?.addEventListener("click", (event) => {
+    if (!selectedSize()) return;
+    event.preventDefault();
+    form.requestSubmit();
+  });
+
   updateSummary();
+  renderBag();
   fetch("api/health")
     .then((response) => (response.ok ? response.json() : null))
     .catch(() => null)
@@ -305,6 +427,10 @@
   });
 
   setTimeout(() => {
-    if (!startedOrder && !localStorage.getItem(SEEN_KEY)) popup.show();
+    // The bag drawer sets data-bag-opened, so the popup also stays away once the bag was opened.
+    const bagOpened = document.body.dataset.bagOpened === "yes";
+    if (!startedOrder && !bagOpened && !localStorage.getItem(SEEN_KEY)) {
+      popup.show();
+    }
   }, POPUP_DELAY_MS);
 })();

@@ -50,6 +50,15 @@
       <a class="bag-link" href="#orders" aria-label="View demo orders"
         >Orders <span id="order-count" class="bag-count">0</span></a
       >
+      <!-- Bag button: opens the cart drawer; the number is how many shirts are in the bag. -->
+      <button
+        id="bag-button"
+        class="bag-link bag-button"
+        type="button"
+        aria-haspopup="dialog"
+      >
+        Bag (<span id="bag-count">0</span>)
+      </button>
     </header>
 
     <main id="main" data-version="a">
@@ -151,7 +160,7 @@
                 >
               </div>
               <p id="size-error" class="field-error" role="alert" hidden>
-                Choose a size before placing your demo order.
+                Choose a size before adding the shirt to your bag.
               </p>
             </fieldset>
             <details class="size-guide">
@@ -251,26 +260,8 @@
                 </div>
               </dl>
             </section>
-            <div class="field">
-              <label for="email">Email (use a fake one)</label>
-              <input
-                id="email"
-                class="field-control"
-                name="email"
-                type="email"
-                autocomplete="off"
-                placeholder="demo@example.test"
-                aria-describedby="email-help email-error"
-              />
-              <p id="email-help" class="field-help">
-                Checked but never saved or sent.
-              </p>
-              <p id="email-error" class="field-error" role="alert" hidden>
-                Enter an email like demo@example.test.
-              </p>
-            </div>
             <button class="button button-primary add-button" type="submit">
-              Place demo order <span aria-hidden="true">↗</span>
+              Add to bag
             </button>
           </form>
           <p id="order-result" class="order-result" role="status"></p>
@@ -463,6 +454,108 @@
         <p class="signup-message" role="status"></p>
       </form>
       <button class="popup-dismiss" type="button" data-close>No thanks</button>
+    </dialog>
+    <!-- Cart drawer: the bag slides in from the right, with checkout and Apple Pay (demo). -->
+    <dialog id="cart-drawer" class="order-drawer" aria-labelledby="cart-title">
+      <div class="drawer-head">
+        <h2 id="cart-title">Your bag</h2>
+        <button
+          class="popup-close"
+          type="button"
+          data-cart-close
+          aria-label="Close"
+        >
+          ×
+        </button>
+      </div>
+      <p id="cart-empty" class="drawer-note cart-empty">
+        Your bag is empty. Choose a size and press Add to bag.
+      </p>
+      <div id="cart-filled">
+        <div class="drawer-item">
+          <img
+            src="assets/photos/model-white-tee.jpg"
+            alt=""
+            width="1000"
+            height="1500"
+          />
+          <div>
+            <p class="drawer-name">The Full Shift Tee · White</p>
+            <p>Size <span id="cart-size"></span></p>
+            <div class="qty-stepper" role="group" aria-label="Shirts in bag">
+              <button
+                class="qty-button"
+                type="button"
+                data-cart-step="-1"
+                aria-label="Take one shirt out of the bag"
+              >
+                −
+              </button>
+              <span id="cart-qty" class="cart-qty" aria-live="polite">1</span>
+              <button
+                class="qty-button"
+                type="button"
+                data-cart-step="1"
+                aria-label="Add one shirt to the bag"
+              >
+                +
+              </button>
+            </div>
+            <button id="cart-remove" class="popup-dismiss" type="button">
+              Remove
+            </button>
+          </div>
+        </div>
+        <dl class="drawer-lines">
+          <div>
+            <dt>Subtotal</dt>
+            <dd id="cart-subtotal">$28.00</dd>
+          </div>
+          <div>
+            <dt>Demo shipping</dt>
+            <dd>$0.00</dd>
+          </div>
+          <div class="drawer-total">
+            <dt>Total</dt>
+            <dd id="cart-total">$28.00</dd>
+          </div>
+        </dl>
+        <form id="checkout-form" novalidate>
+          <div class="field">
+            <label for="email">Email (use a fake one)</label>
+            <input
+              id="email"
+              class="field-control"
+              name="email"
+              type="email"
+              autocomplete="off"
+              placeholder="demo@example.test"
+              aria-describedby="email-help email-error"
+            />
+            <p id="email-help" class="field-help">
+              Checked but never saved or sent.
+            </p>
+            <p id="email-error" class="field-error" role="alert" hidden>
+              Enter an email like demo@example.test.
+            </p>
+          </div>
+          <button
+            class="button button-primary drawer-button"
+            type="submit"
+            value="checkout"
+          >
+            Checkout
+          </button>
+          <button class="apple-pay-button" type="submit" value="apple-pay">
+            Apple Pay (demo)
+          </button>
+          <p class="drawer-note">
+            Demo only. Real Apple Pay needs an Apple merchant account. Nothing
+            is charged.
+          </p>
+          <p id="cart-status" class="drawer-note" role="status"></p>
+        </form>
+      </div>
     </dialog>
     <dialog
       id="order-drawer"

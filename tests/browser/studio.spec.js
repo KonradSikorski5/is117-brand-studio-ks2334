@@ -1,8 +1,9 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const placeOrder = (page) =>
-  page.getByRole("button", { name: "Place demo order", exact: true }).click();
+const addToBag = (page) =>
+  page.getByRole("button", { name: "Add to bag", exact: true }).click();
+const bagDrawer = (page) => page.getByRole("dialog", { name: "Your bag" });
 
 test("negative: no size or a bad email shows an error and saves nothing (S3)", async ({
   page,
@@ -10,12 +11,17 @@ test("negative: no size or a bad email shows an error and saves nothing (S3)", a
   await page.goto("/");
   await expect(page.locator("#mode-note")).toContainText("SQLite");
   const before = await page.locator("#order-count").textContent();
-  await placeOrder(page);
+  await addToBag(page);
   await expect(page.locator("#size-error")).toBeVisible();
+  await expect(bagDrawer(page)).toBeHidden();
   await page.locator('input[name="size"][value="M"]').check();
+  await addToBag(page);
+  await expect(bagDrawer(page)).toBeVisible();
   await page.getByLabel("Email (use a fake one)").fill("not-an-email");
-  await placeOrder(page);
+  await bagDrawer(page).getByRole("button", { name: "Checkout" }).click();
   await expect(page.locator("#email-error")).toBeVisible();
+  await expect(page.getByLabel("Email (use a fake one)")).toBeFocused();
+  await expect(page.getByRole("dialog", { name: "Order placed" })).toBeHidden();
   await expect(page.locator("#order-result")).toBeEmpty();
   await expect(page.locator("#order-count")).toHaveText(before);
 });
@@ -59,8 +65,16 @@ for (const route of ["/", "/b.html"]) {
     );
     await expect(page.locator("#summary-shipping")).toHaveText("$0.00");
     await expect(page.locator("#summary-total")).toHaveText("$56.00");
+    await addToBag(page);
+    // The bag drawer slides in with the same line and total, and the header count updates.
+    const bag = bagDrawer(page);
+    await expect(bag).toBeVisible();
+    await expect(bag.locator("#cart-size")).toHaveText("M");
+    await expect(bag.locator("#cart-total")).toHaveText("$56.00");
+    await expect(page.locator("#bag-count")).toHaveText("2");
     await page.getByLabel("Email (use a fake one)").fill("demo@example.test");
-    await placeOrder(page);
+    await bag.getByRole("button", { name: "Checkout" }).click();
+    await expect(bag).toBeHidden();
     const result = page.locator("#order-result");
     await expect(result).toContainText("Saved in SQLite.");
     await expect(result).toContainText("$56.00");
@@ -74,8 +88,59 @@ for (const route of ["/", "/b.html"]) {
     await expect(drawer).toBeHidden();
     await page.reload();
     await expect(page.locator("#order-history")).toContainText(reference);
+    // The bag was cleared after the order.
+    await expect(page.locator("#bag-count")).toHaveText("0");
   });
 }
+
+test("Apple Pay (demo) needs the fake email and places the same demo order", async ({
+  page,
+}) => {
+  await page.goto("/b.html");
+  await expect(page.locator("#mode-note")).toContainText("SQLite");
+  await page.locator('input[name="size"][value="L"]').check();
+  await addToBag(page);
+  const bag = bagDrawer(page);
+  const applePay = bag.getByRole("button", { name: "Apple Pay (demo)" });
+  await expect(bag).toContainText("Nothing is charged.");
+  await applePay.click();
+  await expect(page.locator("#email-error")).toBeVisible();
+  await page.getByLabel("Email (use a fake one)").fill("demo@example.test");
+  await applePay.click();
+  const drawer = page.getByRole("dialog", { name: "Order placed" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer).toContainText("Size L · Qty 1");
+  await expect(drawer).toContainText("$28.00");
+  const result = page.locator("#order-result");
+  await expect(result).toContainText("with Apple Pay (demo)");
+  const reference = (await result.textContent()).match(/FS-[0-9A-F]{6}/)[0];
+  await page.reload();
+  await expect(page.locator("#order-history")).toContainText(reference);
+});
+
+test("bag: it survives a reload, − and + change it, and Remove empties it", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator('input[name="size"][value="S"]').check();
+  await addToBag(page);
+  await page.keyboard.press("Escape");
+  await expect(bagDrawer(page)).toBeHidden();
+  await page.reload();
+  await expect(page.locator("#bag-count")).toHaveText("1");
+  await page.getByRole("button", { name: /^Bag/ }).click();
+  const bag = bagDrawer(page);
+  await expect(bag).toBeVisible();
+  await bag.getByRole("button", { name: "Add one shirt to the bag" }).click();
+  await expect(bag.locator("#cart-total")).toHaveText("$56.00");
+  await expect(page.locator("#bag-count")).toHaveText("2");
+  await bag.getByRole("button", { name: "Remove" }).click();
+  await expect(bag).toContainText("Your bag is empty.");
+  await expect(bag.getByRole("button", { name: "Checkout" })).toBeHidden();
+  await expect(page.locator("#bag-count")).toHaveText("0");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: /^Bag/ })).toBeFocused();
+});
 
 // Store upgrades (Dec 22): the stepper, the chosen size row, and the FAQ.
 test("quantity stepper: + and − update the total and stop at 1 and 5", async ({
@@ -210,6 +275,16 @@ for (const route of ["/", "/b.html", "/styleguide.html", "/studio.html"]) {
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
       .analyze();
     expect(results.violations).toEqual([]);
+    // On the store pages, scan again with the bag drawer open.
+    if (route === "/" || route === "/b.html") {
+      await page.locator('input[name="size"][value="M"]').check();
+      await addToBag(page);
+      await expect(bagDrawer(page)).toBeVisible();
+      const withBag = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze();
+      expect(withBag.violations).toEqual([]);
+    }
     expect(failures).toEqual([]);
   });
 
