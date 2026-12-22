@@ -311,3 +311,24 @@ test("the email popup stays away once a shopper starts an order", async ({
   await page.clock.runFor(11000);
   await expect(page.locator("#signup-popup")).not.toBeVisible();
 });
+
+test("header: Orders and Bag never overlap at phone, tablet, or laptop width", async ({
+  page,
+}) => {
+  for (const width of [375, 723, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ["/", "/b.html"]) {
+      await page.goto(path);
+      const orders = await page
+        .locator("a.bag-link[href='#orders']")
+        .boundingBox();
+      const bag = await page.locator("#bag-button").boundingBox();
+      const overlap =
+        orders.x < bag.x + bag.width &&
+        bag.x < orders.x + orders.width &&
+        orders.y < bag.y + bag.height &&
+        bag.y < orders.y + orders.height;
+      expect(overlap, `${path} at ${width}px`).toBe(false);
+    }
+  }
+});

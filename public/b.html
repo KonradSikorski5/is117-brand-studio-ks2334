@@ -47,18 +47,21 @@
           >Code <span aria-hidden="true">↗</span></a
         >
       </nav>
-      <a class="bag-link" href="#orders" aria-label="View demo orders"
-        >Orders <span id="order-count" class="bag-count">0</span></a
-      >
-      <!-- Bag button: opens the cart drawer; the number is how many shirts are in the bag. -->
-      <button
-        id="bag-button"
-        class="bag-link bag-button"
-        type="button"
-        aria-haspopup="dialog"
-      >
-        Bag (<span id="bag-count">0</span>)
-      </button>
+      <!-- Orders and Bag sit together on the right of the header. -->
+      <div class="header-actions">
+        <a class="bag-link" href="#orders" aria-label="View demo orders"
+          >Orders <span id="order-count" class="bag-count">0</span></a
+        >
+        <!-- Bag button: opens the cart drawer; the number is how many shirts are in the bag. -->
+        <button
+          id="bag-button"
+          class="bag-link bag-button"
+          type="button"
+          aria-haspopup="dialog"
+        >
+          Bag (<span id="bag-count">0</span>)
+        </button>
+      </div>
     </header>
 
     <main id="main" data-version="b">

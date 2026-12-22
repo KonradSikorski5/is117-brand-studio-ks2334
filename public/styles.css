@@ -244,6 +244,13 @@ p + p {
   white-space: nowrap;
 }
 
+/* Orders and Bag side by side, so they never sit on top of each other. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
 .bag-count {
   display: grid;
   place-items: center;
@@ -1153,7 +1160,7 @@ legend {
     font-size: 0.73rem;
   }
 
-  .bag-link {
+  .header-actions {
     grid-column: 2;
     grid-row: 1;
   }
