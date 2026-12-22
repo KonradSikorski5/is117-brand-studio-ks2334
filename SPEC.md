@@ -35,14 +35,14 @@ The product is the same white T-shirt throughout the comparison. The store now h
 
 ## Early brand brief
 
-| Decision                            | Agreement                                                                                                                                                             |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Brand name                          | Full Shift                                                                                                                                                            |
+| Decision                            | Agreement                                                                                                                                                                                                            |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Brand name                          | Full Shift                                                                                                                                                                                                           |
 | One-sentence promise                | Built for long days on your feet, from hour one to hour nine. (Changed Nov 15: removed "comfortable" because the shirt is fictional and comfort cannot be supported. This line is brand voice, not a product claim.) |
-| Primary archetype                   | Everyman — down to earth and relatable                                                                                                                                |
-| Three voice traits                  | Chill, straight-up, encouraging                                                                                                                                       |
-| One example line in this voice      | "Long day ahead? This one's got you."                                                                                                                                 |
-| Learner's predicted audience effect | "They would be more likely to buy it because its made for them while working and being in school."                                                                    |
+| Primary archetype                   | Everyman — down to earth and relatable                                                                                                                                                                               |
+| Three voice traits                  | Chill, straight-up, encouraging                                                                                                                                                                                      |
+| One example line in this voice      | "Long day ahead? This one's got you."                                                                                                                                                                                |
+| Learner's predicted audience effect | "They would be more likely to buy it because its made for them while working and being in school."                                                                                                                   |
 
 Help received: the AI coach suggested options for the secondary persona's concern, the name, promise, archetype, voice and example line; the learner chose each one. The primary situation, the 8–10 hours on their feet, and the predicted effect are the learner's own.
 

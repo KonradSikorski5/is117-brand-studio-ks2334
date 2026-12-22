@@ -68,13 +68,13 @@ I won't use fake reviews, fake countdowns, fake "low stock" messages, or fabric 
 
 Peer feedback is in this repo's GitHub issues. Each issue records my decision, the commit that made the change, how I checked it, and whether it's closed.
 
-| Issue | Decision | Commit | Check | Status |
-| ----- | -------- | ------ | ----- | ------ |
-| #3 (see-through fabric) | Declined: no fabric weight (GSM) number, because the shirt is fictional | PR #6, merged Nov 12 | Decision written in SPEC.md; all checks passed on PR #6 | Closed. Safwaan retried Nov 15: "retried, looks good" |
-| #4 (durability) | Declined: no wash or shrink data, and the page makes no durability claim | PR #6, merged Nov 12 | Searched the repo for collar, wash, and shrink claims: none | Closed. Safwaan retried Nov 15 |
-| #5 (keyboard focus on sizes) | Kept the outline and added a browser test that fails without it | PR #6, merged Nov 12 | Removed the outline on purpose and the test failed; Safwaan followed the help ticket (PR #8) | Closed. Safwaan retried Nov 15 |
-| #9 (plan retest) | Retest with a different size and quantity | Recorded in SPEC.md | Safwaan ordered L × 3: FS-1C530A, $84.00, same after reload | Closed Dec 6 |
-| #10 (shop without help) | Fixed: added "Skip to sizes and checkout" on Version B, with a browser test | Recorded in SPEC.md | Safwaan's retry: the link jumps straight to the sizes | Closed Dec 6 |
+| Issue                        | Decision                                                                    | Commit               | Check                                                                                        | Status                                                |
+| ---------------------------- | --------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| #3 (see-through fabric)      | Declined: no fabric weight (GSM) number, because the shirt is fictional     | PR #6, merged Nov 12 | Decision written in SPEC.md; all checks passed on PR #6                                      | Closed. Safwaan retried Nov 15: "retried, looks good" |
+| #4 (durability)              | Declined: no wash or shrink data, and the page makes no durability claim    | PR #6, merged Nov 12 | Searched the repo for collar, wash, and shrink claims: none                                  | Closed. Safwaan retried Nov 15                        |
+| #5 (keyboard focus on sizes) | Kept the outline and added a browser test that fails without it             | PR #6, merged Nov 12 | Removed the outline on purpose and the test failed; Safwaan followed the help ticket (PR #8) | Closed. Safwaan retried Nov 15                        |
+| #9 (plan retest)             | Retest with a different size and quantity                                   | Recorded in SPEC.md  | Safwaan ordered L × 3: FS-1C530A, $84.00, same after reload                                  | Closed Dec 6                                          |
+| #10 (shop without help)      | Fixed: added "Skip to sizes and checkout" on Version B, with a browser test | Recorded in SPEC.md  | Safwaan's retry: the link jumps straight to the sizes                                        | Closed Dec 6                                          |
 
 ## AI use
 
