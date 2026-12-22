@@ -1434,22 +1434,6 @@ legend {
   margin-block: 0.25rem 1rem;
 }
 
-.help-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 1rem 2.5rem;
-  margin: 0;
-}
-
-.help-list dt {
-  font-weight: 700;
-}
-
-.help-list dd {
-  margin: 0.25rem 0 0;
-  max-width: 60ch;
-}
-
 /* Store announcement bar */
 .announcement {
   margin: 0;
@@ -1762,4 +1746,159 @@ legend {
   width: 100%;
   margin-block: 1rem 0.5rem;
   text-align: center;
+}
+
+/* Store upgrades (Dec 22) */
+
+/* Quantity stepper: − and + buttons on each side of the 1–5 menu. */
+.qty-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  margin-top: 0.3rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-white);
+}
+
+.qty-button {
+  width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.qty-button:hover {
+  background: var(--color-soft);
+}
+
+.qty-button[aria-disabled="true"] {
+  color: var(--color-muted);
+  background: transparent;
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.qty-select {
+  min-width: 4rem;
+  border: 0;
+  border-inline: 1px solid var(--color-ink);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 650;
+  text-align: center;
+}
+
+.qty-button:focus-visible,
+.qty-select:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Size guide: the row for the size the shopper picked. */
+.size-guide tr.is-chosen th,
+.size-guide tr.is-chosen td {
+  background: var(--color-soft);
+  font-weight: 700;
+}
+
+/* FAQ accordion: one bordered row per question, with a + that turns into −. */
+.faq-list {
+  max-width: 52rem;
+  border-top: 1px solid var(--color-ink);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::after {
+  content: "+";
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.faq-item[open] .faq-question::after {
+  content: "−";
+}
+
+.faq-question:hover {
+  text-decoration: underline;
+}
+
+.faq-question:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.faq-item p {
+  max-width: 60ch;
+  margin: 0 0 1rem;
+}
+
+/* Sticky order bar: phones only, pinned to the bottom of the screen. */
+.sticky-buy {
+  display: none;
+}
+
+@media (width <= 760px) {
+  .sticky-buy {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 1.25rem;
+    border-top: 2px solid var(--color-ink);
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+
+  .sticky-buy-text {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .sticky-buy-name {
+    font-weight: 650;
+  }
+
+  #sticky-total {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .sticky-buy .button {
+    min-height: 2.75rem;
+    padding-block: 0.6rem;
+  }
+
+  /* Leave room so the bar never covers the end of the footer. */
+  body:has(.sticky-buy:not([hidden])) {
+    padding-bottom: 4.5rem;
+  }
 }

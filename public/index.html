@@ -194,15 +194,37 @@
                 Class assumptions for a fictional shirt, not real garment data.
               </p>
             </details>
+            <!-- Quantity stepper: the − and + buttons change the same 1–5 menu the order uses. -->
             <div class="field">
               <label for="quantity">Quantity</label>
-              <select id="quantity" class="field-control" name="quantity">
-                <option value="1" selected>1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-              </select>
+              <div class="qty-stepper">
+                <button
+                  class="qty-button"
+                  type="button"
+                  data-step="-1"
+                  aria-controls="quantity"
+                  aria-label="One fewer shirt"
+                >
+                  −
+                </button>
+                <select id="quantity" class="qty-select" name="quantity">
+                  <option value="1" selected>1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+                <button
+                  class="qty-button"
+                  type="button"
+                  data-step="1"
+                  aria-controls="quantity"
+                  aria-label="One more shirt"
+                >
+                  +
+                </button>
+              </div>
+              <p class="field-help">Up to 5 shirts per demo order.</p>
             </div>
             <section
               class="order-summary"
@@ -321,34 +343,62 @@
       <section class="store-help wrap" aria-labelledby="help-title">
         <p class="eyebrow">Help</p>
         <h2 id="help-title">Delivery, returns, and contact</h2>
-        <dl class="help-list">
-          <div>
-            <dt>Delivery</dt>
-            <dd>
-              Full Shift is a fictional classroom store. Demo orders are never
-              shipped, so shipping shows as $0.00.
-            </dd>
-          </div>
-          <div>
-            <dt>Returns</dt>
-            <dd>
+        <!-- FAQ accordion: each question is a native <details>, so it opens with a click, Enter, or Space. -->
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">Will my order ship?</summary>
+            <p>
+              No. Full Shift is a fictional classroom store. Demo orders are
+              never shipped, so shipping shows as $0.00.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">Am I charged anything?</summary>
+            <p>
+              No. There is no payment step. The email you type is only checked
+              for the right format and is never saved or sent.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">How do returns work?</summary>
+            <p>
               Nothing is charged or sent, so there is nothing to return. On
               GitHub Pages, clearing this site's data in your browser removes
               your demo orders.
-            </dd>
-          </div>
-          <div>
-            <dt>Contact</dt>
-            <dd>
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              Where are my demo orders saved?
+            </summary>
+            <p>
+              Running locally, in a SQLite database on the computer running the
+              server. On GitHub Pages, in this browser only.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">How do I get in touch?</summary>
+            <p>
               Questions or a problem with the store?
               <a
                 href="https://github.com/KonradSikorski5/is117-brand-studio-ks2334/issues"
                 >Open an issue on GitHub</a
               >.
-            </dd>
-          </div>
-        </dl>
+            </p>
+          </details>
+        </div>
       </section>
+
+      <!-- Sticky order bar (phones only): shows the live total and jumps back to the sizes when the form is off screen. -->
+      <div class="sticky-buy" data-sticky-buy hidden>
+        <p class="sticky-buy-text">
+          <span class="sticky-buy-name">The Full Shift Tee</span>
+          <span id="sticky-total">$28.00</span>
+        </p>
+        <a id="sticky-link" class="button button-primary" href="#order-form"
+          >Choose a size</a
+        >
+      </div>
     </main>
 
     <footer class="site-footer wrap">

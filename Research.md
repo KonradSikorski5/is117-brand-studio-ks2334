@@ -37,7 +37,7 @@ I picked A because the biggest problem I saw was unclear cost. ASKET's add-to-ca
 - **Name:** Full Shift (from my Brand Studio work)
 - **Archetype:** Everyperson
 - **Voice:** plain, friendly, honest
-- **Look:** Modernist-inspired. I'm using the idea of a strong grid and clear order from Josef Müller-Brockmann's _Musica Viva_ poster (1959, [V&A](https://collections.vam.ac.uk/item/O110243)), so size and price are easy to find. I'll reuse my [Brand Studio](https://github.com/KonradSikorski5/is117-brand-studio-ks2334) style guide.
+- **Look:** Modernist-inspired. I'm using the idea of a strong grid and clear order from Josef Müller-Brockmann's _Musica Viva_ poster (1959, [V&A](https://collections.vam.ac.uk/item/O110243)), so size and price are easy to find. (Later choice: in Brand Studio I picked the bolder postmodernist yellow look; see SPEC.md.) I'll reuse my [Brand Studio](https://github.com/KonradSikorski5/is117-brand-studio-ks2334) style guide.
 - **Visual alternatives:** I'll compare a modernist version (strict grid, clear order) with a postmodernist version (bolder, mixed layout) from my Brand Studio work. Same shirt, price, and headline in both.
 
 ## Honest reasons to act
@@ -70,9 +70,11 @@ Peer feedback is in this repo's GitHub issues. Each issue records my decision, t
 
 | Issue | Decision | Commit | Check | Status |
 | ----- | -------- | ------ | ----- | ------ |
-| _#_   |          |        |       |        |
-| _#_   |          |        |       |        |
-| _#_   |          |        |       |        |
+| #3 (see-through fabric) | Declined: no fabric weight (GSM) number, because the shirt is fictional | PR #6, merged Nov 12 | Decision written in SPEC.md; all checks passed on PR #6 | Closed. Safwaan retried Nov 15: "retried, looks good" |
+| #4 (durability) | Declined: no wash or shrink data, and the page makes no durability claim | PR #6, merged Nov 12 | Searched the repo for collar, wash, and shrink claims: none | Closed. Safwaan retried Nov 15 |
+| #5 (keyboard focus on sizes) | Kept the outline and added a browser test that fails without it | PR #6, merged Nov 12 | Removed the outline on purpose and the test failed; Safwaan followed the help ticket (PR #8) | Closed. Safwaan retried Nov 15 |
+| #9 (plan retest) | Retest with a different size and quantity | Recorded in SPEC.md | Safwaan ordered L × 3: FS-1C530A, $84.00, same after reload | Closed Dec 6 |
+| #10 (shop without help) | Fixed: added "Skip to sizes and checkout" on Version B, with a browser test | Recorded in SPEC.md | Safwaan's retry: the link jumps straight to the sizes | Closed Dec 6 |
 
 ## AI use
 

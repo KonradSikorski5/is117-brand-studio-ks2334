@@ -77,6 +77,54 @@ for (const route of ["/", "/b.html"]) {
   });
 }
 
+// Store upgrades (Dec 22): the stepper, the chosen size row, and the FAQ.
+test("quantity stepper: + and − update the total and stop at 1 and 5", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const more = page.getByRole("button", { name: "One more shirt" });
+  const fewer = page.getByRole("button", { name: "One fewer shirt" });
+  await expect(fewer).toHaveAttribute("aria-disabled", "true");
+  // aria-disabled buttons stay focusable, so force a click to prove it does nothing.
+  await fewer.click({ force: true });
+  await expect(page.getByLabel("Quantity")).toHaveValue("1");
+  await more.click();
+  await more.click();
+  await expect(page.getByLabel("Quantity")).toHaveValue("3");
+  await expect(page.locator("#summary-total")).toHaveText("$84.00");
+  await more.click();
+  await more.click();
+  await expect(page.getByLabel("Quantity")).toHaveValue("5");
+  await expect(more).toHaveAttribute("aria-disabled", "true");
+  await more.click({ force: true });
+  await expect(page.getByLabel("Quantity")).toHaveValue("5");
+  await expect(page.locator("#summary-total")).toHaveText("$140.00");
+  await page.locator('input[name="size"][value="XL"]').check();
+  await expect(page.locator(".size-guide tr.is-chosen th")).toHaveText("XL");
+  const faq = page.getByText("Will my order ship?");
+  await faq.click();
+  await expect(page.getByText(/Demo orders are\s+never shipped/)).toBeVisible();
+});
+
+test("phone: the sticky bar shows the live total and jumps to the sizes", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/b.html");
+  const bar = page.locator("[data-sticky-buy]");
+  await expect(bar).toBeVisible();
+  await expect(page.locator("#sticky-total")).toHaveText("$28.00");
+  await page.getByRole("link", { name: "Choose a size" }).click();
+  await expect(
+    page.getByRole("group", { name: "Choose a size" }),
+  ).toBeInViewport();
+  await expect(bar).toBeHidden();
+  // On a desktop screen the bar never shows.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(bar).toBeHidden();
+});
+
 test("keyboard: the skip link reaches main and the size controls work without a mouse", async ({
   page,
 }) => {

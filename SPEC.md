@@ -7,8 +7,8 @@ This is the durable agreement between the learner and agent. Keep it concise and
 ## Research
 
 - T-shirt research: [Research.md](Research.md), with screenshots in [screenshots](screenshots). Sites checked Nov 3, 2026.
-- Chosen audience (hypothesis, not tested yet): commuting students buying one everyday white tee. They need the right size and the full price before checkout.
-- Next check: in class on Nov 5, a classmate finds the size guide and total without help. Feedback will go in a GitHub issue.
+- Chosen audience: commuting students buying one everyday white tee (checked with a classmate on Dec 6, issue #10). They need the right size and the full price before checkout.
+- Done: a classmate found the sizes and total without help (issue #10, Dec 6).
 
 ## Current stage
 
@@ -38,7 +38,7 @@ The product is the same white T-shirt throughout the comparison. The store now h
 | Decision                            | Agreement                                                                                                                                                             |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Brand name                          | Full Shift                                                                                                                                                            |
-| One-sentence promise                | Built for long days on your feet, from hour one to hour nine. (Changed Nov 15: removed "comfortable" because the shirt is fictional and comfort cannot be supported.) |
+| One-sentence promise                | Built for long days on your feet, from hour one to hour nine. (Changed Nov 15: removed "comfortable" because the shirt is fictional and comfort cannot be supported. This line is brand voice, not a product claim.) |
 | Primary archetype                   | Everyman — down to earth and relatable                                                                                                                                |
 | Three voice traits                  | Chill, straight-up, encouraging                                                                                                                                       |
 | One example line in this voice      | "Long day ahead? This one's got you."                                                                                                                                 |
@@ -309,6 +309,19 @@ I compared real white-tee stores again (Buck Mason's product page has a shipping
 | Email sign-up in the footer and a small corner popup (once, after 10 seconds)      | Real stores collect emails for restocks                                    | Never sent: kept in this browser only, and it says so. The popup sits in the left corner so it never covers checkout, and "No thanks" closes it for good       |
 
 Checks: `npm run lint` passes, 10 of 10 server tests, and 16 of 16 browser tests. One test changed: the keyboard test now starts tabbing from the photo credit link, since the gallery buttons come before the sizes. The positive order test now also checks that the drawer shows the same order number and total.
+
+### Store upgrades (Dec 22)
+
+I added four patterns that most online stores use (a quantity stepper, a buy bar on phones, a highlighted size row, and a short FAQ) to A and B. The shirt, price ($28 × quantity, $0.00 shipping), sizes, and order rules did not change. B still puts the intro before the sizes.
+
+| Change                                                                                               | Why                                                                              | How it stays honest                                                                        |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| − and + buttons around the quantity menu                                                             | Real stores use a stepper; it is faster than opening a menu on a phone           | The buttons only change the same 1–5 menu, so the order and total work exactly as before   |
+| The chosen size is highlighted in the size guide table                                               | Shoppers can check their size without hunting through the rows                   | Same demo measurements, still labeled "not real garment data"                              |
+| Sticky bar at the bottom on phones with the live total and a "Choose a size" / "Review order" button | On a phone the order form scrolls away; real stores keep the buy button in reach | Shows the same total as "Your total". It only jumps to the form, it never orders by itself |
+| Help section is now a question-and-answer accordion (FAQ)                                            | Real stores answer shipping and returns questions in a short FAQ                 | Every answer says it is a demo: nothing is charged, shipped, or returned                   |
+
+Checks: `npm run lint` passes, 10 of 10 server tests, and 18 of 18 browser tests. Also from the Dec 22 audit: the review table in Research.md is filled in, and the hero previews say the headlines are brand voice, not product claims. Two new browser tests: the stepper stops at 1 and 5 and updates the total (plus the size row and FAQ), and the phone bar shows the total, jumps to the sizes, and never shows on a desktop.
 
 ## Later
 

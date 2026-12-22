@@ -40,7 +40,43 @@
     document.querySelector("#summary-total").textContent = money(
       items + SHIPPING_CENTS,
     );
+
+    // Sticky phone bar: same total as the summary, and its button text says what to do next.
+    const stickyTotal = document.querySelector("#sticky-total");
+    if (stickyTotal) stickyTotal.textContent = money(items + SHIPPING_CENTS);
+    const stickyLink = document.querySelector("#sticky-link");
+    if (stickyLink) {
+      stickyLink.textContent = selectedSize()
+        ? "Review order"
+        : "Choose a size";
+    }
+
+    // Size guide: highlight the table row for the size the shopper picked.
+    document.querySelectorAll(".size-guide tbody tr").forEach((row) => {
+      row.classList.toggle(
+        "is-chosen",
+        row.querySelector("th").textContent === selectedSize(),
+      );
+    });
+
+    // Quantity stepper: grey out − at 1 and + at 5 (aria-disabled keeps focus on the button).
+    form.querySelectorAll(".qty-button").forEach((button) => {
+      const atLimit =
+        Number(button.dataset.step) < 0 ? quantity <= 1 : quantity >= 5;
+      button.setAttribute("aria-disabled", String(atLimit));
+    });
   };
+
+  // Quantity stepper: − and + move the quantity menu by one, staying between 1 and 5.
+  form.querySelectorAll(".qty-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const next = Number(quantityInput.value) + Number(button.dataset.step);
+      if (next < 1 || next > 5) return;
+      quantityInput.value = String(next);
+      // Fire the same "change" event a shopper's own pick would, so the total updates.
+      quantityInput.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
 
   const readBrowserOrders = () => {
     try {
@@ -174,6 +210,16 @@
           : "Preview mode: orders are saved in this browser only (no database on GitHub Pages).";
       return loadHistory();
     });
+})();
+
+// Sticky phone bar: show it only while the order form is scrolled off screen.
+(() => {
+  const bar = document.querySelector("[data-sticky-buy]");
+  const form = document.querySelector("#order-form");
+  if (!bar || !form || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([entry]) => {
+    bar.hidden = entry.isIntersecting;
+  }).observe(form);
 })();
 
 // Product gallery: switch between the photo on a person and the flat shirt.
