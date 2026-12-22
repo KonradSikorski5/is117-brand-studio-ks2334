@@ -293,7 +293,18 @@
   });
   // Shown once per browser, 10 seconds after the page opens, in the corner so
   // it never covers the size picker or the order button.
+  // Once a shopper starts an order (picks a size or clicks into the form),
+  // the popup stays away so it can never cover the checkout button.
+  let startedOrder = false;
+  const orderForm = document.querySelector("#order-form");
+  orderForm?.addEventListener("change", () => {
+    startedOrder = true;
+  });
+  orderForm?.addEventListener("focusin", () => {
+    startedOrder = true;
+  });
+
   setTimeout(() => {
-    if (!localStorage.getItem(SEEN_KEY)) popup.show();
+    if (!startedOrder && !localStorage.getItem(SEEN_KEY)) popup.show();
   }, POPUP_DELAY_MS);
 })();

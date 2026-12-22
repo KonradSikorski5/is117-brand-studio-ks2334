@@ -226,3 +226,13 @@ for (const route of ["/", "/b.html", "/styleguide.html", "/studio.html"]) {
     await expect(page.getByRole("main")).toBeVisible();
   });
 }
+
+test("the email popup stays away once a shopper starts an order", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/");
+  await page.getByRole("radio", { name: "M" }).check({ force: true });
+  await page.clock.runFor(11000);
+  await expect(page.locator("#signup-popup")).not.toBeVisible();
+});

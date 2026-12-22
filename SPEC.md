@@ -321,7 +321,7 @@ I added four patterns that most online stores use (a quantity stepper, a buy bar
 | Sticky bar at the bottom on phones with the live total and a "Choose a size" / "Review order" button | On a phone the order form scrolls away; real stores keep the buy button in reach | Shows the same total as "Your total". It only jumps to the form, it never orders by itself |
 | Help section is now a question-and-answer accordion (FAQ)                                            | Real stores answer shipping and returns questions in a short FAQ                 | Every answer says it is a demo: nothing is charged, shipped, or returned                   |
 
-Checks: `npm run lint` passes, 10 of 10 server tests, and 18 of 18 browser tests. Also from the Dec 22 audit: the review table in Research.md is filled in, and the hero previews say the headlines are brand voice, not product claims. Two new browser tests: the stepper stops at 1 and 5 and updates the total (plus the size row and FAQ), and the phone bar shows the total, jumps to the sizes, and never shows on a desktop.
+Checks: `npm run lint` passes, 10 of 10 server tests, and 19 of 19 browser tests. Live check (Dec 22): on a narrow screen the email popup could cover "Place demo order", so it now stays away once a shopper picks a size or clicks into the order form (new browser test, 19 in total). Also from the Dec 22 audit: the review table in Research.md is filled in, and the hero previews say the headlines are brand voice, not product claims. Two new browser tests: the stepper stops at 1 and 5 and updates the total (plus the size row and FAQ), and the phone bar shows the total, jumps to the sizes, and never shows on a desktop.
 
 ## Later
 
